@@ -6,36 +6,29 @@ BeatPulse is a premium, end-to-end machine learning system inspired by Netflix's
 
 ---
 
-## 🚀 Live Vercel Deployment Instructions
+## 🔍 How to Verify Songs & Predict Hit Potential
 
-Follow these simple steps to deploy BeatPulse live on Vercel:
+Follow these simple steps to analyze any song's potential:
 
-### Prerequisites
-1. Install [Git](https://git-scm.com/) on your computer.
-2. Sign up/log in to [GitHub](https://github.com/) and [Vercel](https://vercel.com/).
+### Step 1: Open the Search & Verify Interface
+In the top-left navigation bar, click on **Search & Verify** (or click the **Search** button in the top-right header) to open the search dashboard.
 
-### Step 1: Initialize Git and Commit Code
-Open your terminal in the project directory (`/Users/divyanshgupta/Desktop/Trend analyzer`) and run:
-```bash
-git init
-git add .
-git commit -m "Initial commit of BeatPulse"
-```
+### Step 2: Query the Internet
+* Type a song name (e.g., `Hate That I Made You Love Me`, `Blinding Lights`, or `Espresso`) into the search bar.
+* BeatPulse will query the live iTunes Search API to verify the release's existence and download official metadata (artwork, duration, genre, and release year) dynamically.
 
-### Step 2: Push to GitHub
-Create a new **private** or **public** repository on your GitHub account. Then, link your local directory and push the code:
-```bash
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git
-git push -u origin main
-```
+### Step 3: Launch the AI Predictor Modal
+* Click on the verified song card from the search results grid. 
+* This opens the Netflix-style **Interactive Prediction Drawer**.
 
-### Step 3: Deploy on Vercel
-1. Log in to the [Vercel Dashboard](https://vercel.com/dashboard).
-2. Click **Add New** > **Project**.
-3. Import your newly created GitHub repository.
-4. Vercel will automatically detect the `vercel.json` configuration and the `requirements.txt` dependencies.
-5. Click **Deploy**. Within 2 minutes, your Python FastAPI backend + static HTML/CSS frontend will be live at a public `.vercel.app` URL!
+### Step 4: Interpret the AI Diagnostics
+* **AI Prediction Dial**: Displays the calculated probability percentage of the song becoming a major breakout success.
+* **Success Factors Diagnostics**: A checklist that compares your track's specific audio values against today's trending hit benchmarks (e.g., Danceability average $\ge 0.65$, Energy level $\ge 0.60$).
+* **Potential Verdict**: Color-coded feedback (High, Moderate, or Low Potential) indicating the song's alignment with dominant chart markers.
+
+### Step 5: Run "What-If" Parameter Simulations (Dynamic Recalculation)
+* Use the slider controls in the modal's left column to adjust variables like **Danceability**, **Energy**, **Loudness**, and **Valence**.
+* The underlying Random Forest classifier and regressor will recalculate the metrics and update the dial, diagnostics, and radar chart **in real time**, showing you how audio alterations could turn a flop into a chart-topping hit!
 
 ---
 
