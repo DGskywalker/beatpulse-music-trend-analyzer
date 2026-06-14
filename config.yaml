@@ -1,0 +1,32 @@
+datasets:
+  spotify_songs: "data/raw/spotify_songs_114k.csv"
+  billboard_songs: "data/raw/billboard_top_songs.csv"
+  spotify_top200: "data/raw/spotify_us_top200_2024.csv"
+  social_media: "data/raw/social_media_viral.csv"
+
+processed:
+  songs_processed: "data/processed/songs_processed.csv"
+  trends_combined: "data/processed/trends_combined.csv"
+
+models:
+  song_popularity:
+    model_type: "random_forest"
+    n_estimators: 100
+    max_depth: 8
+    random_state: 42
+  song_hit:
+    model_type: "random_forest_classifier"
+    n_estimators: 100
+    max_depth: 8
+    random_state: 42
+
+trends:
+  spotify_weight: 0.6
+  tiktok_weight: 0.3
+  twitter_weight: 0.1
+  update_frequency: "weekly"
+
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  models: "models/"

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatPulse - AI Music Trend Analyzer</title>
+    <!-- Google Fonts: Outfit for sleek modern Netflix-like sans-serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for cinematic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet with version cache buster -->
+    <link rel="stylesheet" href="style.css?v=5">
+    <!-- Chart.js for beautiful radar graphs in the detail modal -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="netflix-bg-dim"></div>
+    <div class="app-container">
+        
+        <!-- Header & Navbar -->
+        <header class="netflix-header">
+            <div class="header-left">
+                <div class="netflix-logo" id="logo-refresh">
+                    BEATPULSE
+                </div>
+                <nav class="netflix-nav">
+                    <button class="nav-link active" data-tab="home-tab">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </button>
+                    <button class="nav-link" data-tab="verify-tab">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search & Verify</span>
+                    </button>
+                    <button class="nav-link" data-tab="trends-tab">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Top 10 Trends</span>
+                    </button>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="search-nav-btn" data-tab="verify-tab">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="netflix-main">
+            
+            <!-- TAB 1: HOME (HERO + QUICK LISTS) -->
+            <section id="home-tab" class="tab-content active">
+                
+                <!-- Netflix Immersive Hero Section -->
+                <div class="hero-banner" style="background-image: linear-gradient(to right, rgba(0, 0, 0, 0.9) 35%, rgba(0, 0, 0, 0.3) 75%), url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2000&auto=format&fit=crop');">
+                    <div class="hero-content">
+                        <span class="hero-badge"><i class="fa-solid fa-crown text-neon-red"></i> #1 DYNAMIC HIT PREDICTOR</span>
+                        <h2 class="hero-title">HATE THAT I MADE YOU LOVE ME</h2>
+                        <p class="hero-desc">Ariana Grande's dynamic global track tops the charts in 2026. Harnessing real-time Spotify audio metrics and multi-platform social sentiments, our machine learning models verify and forecast breakout song potential.</p>
+                        
+                        <!-- Hero Quick Song Verification Section -->
+                        <div class="hero-quick-check">
+                            <label for="hero-search-input">Quick Song Verification & Prediction</label>
+                            <div class="hero-search-bar">
+                                <i class="fa-solid fa-music music-search-icon"></i>
+                                <input type="text" id="hero-search-input" placeholder="Enter song name to predict... e.g. Hate That I Made You Love Me">
+                                <button id="hero-search-btn">Verify & Predict</button>
+                            </div>
+                            <div class="hero-search-error hidden" id="hero-search-error">Song not found on the internet.</div>
+                        </div>
+
+                        <div class="hero-actions">
+                            <button class="hero-btn primary-btn" id="hero-action-predict">
+                                <i class="fa-solid fa-circle-play"></i> Analyze Ariana Grande
+                            </button>
+                            <button class="hero-btn secondary-btn" id="hero-action-verify">
+                                <i class="fa-solid fa-circle-info"></i> Search Catalog
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-gradient-bottom"></div>
+                </div>
+
+                <!-- Preview Grid Rows -->
+                <div class="preview-row">
+                    <div class="row-header">
+                        <h3>Trending Song Projections</h3>
+                        <span class="row-subtitle">Calculated via Spotify Playlist & TikTok viral weights</span>
+                    </div>
+                    <div class="cards-scroller" id="trending-songs-scroller">
+                        <!-- Dynamic Song Cards -->
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+
+
+            </section>
+
+            <!-- TAB 2: SEARCH & VERIFY (DOCK INTERNET VERIFICATION) -->
+            <section id="verify-tab" class="tab-content">
+                <div class="verify-hero">
+                    <h2>Verify Song Success</h2>
+                    <p>Enter a song name. We will do a live search of global database servers to verify its existence, download metadata, and calculate its prediction score.</p>
+                </div>
+
+                <!-- Netflix Search Bar -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="live-search-input" placeholder="Search for a song... e.g. Hate That I Made You Love Me, Blinding Lights">
+                        <button class="search-clear-btn" id="search-clear-btn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <!-- Search Results Section -->
+                <div class="search-results-section">
+                    <div class="results-header" id="results-count-text">
+                        Awaiting search query...
+                    </div>
+                    
+                    <div class="results-grid" id="search-results-grid">
+                        <!-- Dynamic search result cards -->
+                        <div class="search-placeholder">
+                            <i class="fa-solid fa-globe placeholder-globe-icon"></i>
+                            <p>Type above to query the internet and verify catalog metadata instantly.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Manual override trigger -->
+                    <div class="manual-fallback hidden" id="manual-fallback-box">
+                        <p>Don't see your specific release? Don't worry, you can analyze a custom draft.</p>
+                        <button class="manual-btn" id="manual-draft-btn">Create Custom Draft <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: TOP 10 DYNAMIC SHELVES -->
+            <section id="trends-tab" class="tab-content">
+                <div class="verify-hero">
+                    <h2>Global Top 10 Projections</h2>
+                    <p>The hottest songs calculated globally. Refreshed daily based on stream velocity and online interest indexes.</p>
+                </div>
+
+                <!-- Top 10 Songs Row -->
+                <div class="top10-container">
+                    <h3 class="top10-title"><i class="fa-brands fa-spotify text-neon-red"></i> Top 10 Songs Globally</h3>
+                    <div class="top10-row" id="top10-songs-row">
+                        <!-- Dynamic Top 10 Song Cards with giant outline numbers -->
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+
+
+            </section>
+
+        </main>
+
+        <!-- Netflix Detail Modal / Overlay Prediction Drawer -->
+        <div class="netflix-modal-overlay hidden" id="detail-modal">
+            <div class="netflix-modal-box">
+                <!-- Modal Close -->
+                <button class="modal-close-btn" id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+                
+                <!-- Modal Header Banner -->
+                <div class="modal-banner" id="modal-banner-bg" style="background-image: linear-gradient(to top, #181818 100%, transparent 0%);">
+                    <div class="modal-banner-gradient"></div>
+                    <div class="modal-header-info">
+                        <div class="modal-verification-badge" id="modal-verif-badge">
+                            <i class="fa-solid fa-circle-check"></i> VERIFIED FROM INTERNET
+                        </div>
+                        <h2 id="modal-item-title">Title of the Song</h2>
+                        <p id="modal-item-artist">Artist Name</p>
+                    </div>
+                </div>
+
+                <!-- Modal Content Columns -->
+                <div class="modal-content-grid">
+                    <!-- Left: Metadata and adjustment sliders -->
+                    <div class="modal-left-column">
+                        <div class="modal-metadata">
+                            <span class="meta-item text-success" id="modal-meta-genre">Pop</span>
+                            <span class="meta-item" id="modal-meta-year">2024</span>
+                            <span class="meta-item" id="modal-meta-duration">3:15</span>
+                        </div>
+
+                        <div class="slider-controls-panel">
+                            <h4 class="slider-panel-title">Model Parameters Analysis</h4>
+                            <p class="slider-panel-subtitle">Fine-tune the estimated variables below to trigger real-time AI classification recalculation.</p>
+                            
+                            <!-- Dynamic sliders go here depending on song/movie type -->
+                            <div class="sliders-list" id="modal-sliders-container">
+                                <!-- Sliders generated via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Prediction Results, Hit status and Charts -->
+                    <div class="modal-right-column">
+                        <div class="prediction-outcome-card">
+                            <span class="outcome-label">AI PREDICTION RESULT</span>
+                            
+                            <div class="probability-dial-container">
+                                <div class="prob-circular-progress" id="prob-ring">
+                                    <span class="prob-text" id="prob-percentage">85%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="outcome-status-badge success" id="outcome-status-badge">
+                                <i class="fa-solid fa-circle-check" id="outcome-status-icon"></i>
+                                <span id="outcome-status-text">PROJECTED BREAKOUT HIT</span>
+                            </div>
+
+                            <div class="secondary-metric-card">
+                                <span class="sec-label" id="sec-metric-label">PREDICTED POPULARITY</span>
+                                <div class="sec-value-container">
+                                    <span class="sec-value" id="sec-metric-value">88.5</span>
+                                    <span class="sec-unit" id="sec-metric-unit">/ 100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feature contributions radar graph -->
+                        <div class="modal-chart-box">
+                            <canvas id="modalRadarChart"></canvas>
+                        </div>
+
+                        <!-- AI Success Factors Diagnostics -->
+                        <div class="modal-diagnostics-box" id="modal-diagnostics-box">
+                            <h4 class="diagnostics-title">AI Success Factors Diagnostics</h4>
+                            <p class="diagnostics-subtitle">Comparison against today's trending catalog characteristics:</p>
+                            <div class="diagnostics-list" id="modal-diagnostics-list">
+                                <!-- Dynamic check list items -->
+                            </div>
+                            <div class="diagnostics-verdict" id="modal-diagnostics-verdict">
+                                <!-- Dynamic potential text -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="netflix-footer">
+            <div class="footer-links">
+                <span>Audio Normalization Pipeline</span>
+                <span>Billboard Chart Positions</span>
+                <span>Spotify Audio Features</span>
+                <span>BeatPulse Predictions</span>
+            </div>
+            <p class="footer-copyright">&copy; 2026 BeatPulse. Netflix-inspired AI analytical environment. All predictions are based on statistical probability metrics.</p>
+        </footer>
+    </div>
+    
+    <!-- Custom Application JS with version cache buster -->
+    <script src="app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,1263 @@
+/* --- Netflix-Inspired Theme & Core System --- */
+:root {
+    --netflix-black: #141414;
+    --netflix-dark: #181818;
+    --netflix-light-grey: #2f2f2f;
+    --netflix-red: #E50914;
+    --netflix-red-hover: #B81D24;
+    
+    --text-primary: #FFFFFF;
+    --text-secondary: #A3A3A3;
+    --text-muted: #737373;
+    
+    --success-green: #46D369;
+    --warning-orange: #FFA400;
+    --error-red: #E50914;
+}
+
+/* --- Base Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--netflix-black);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Dim backdrops */
+.netflix-bg-dim {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    background: radial-gradient(circle at top, rgba(229, 9, 20, 0.04) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #141414;
+}
+::-webkit-scrollbar-thumb {
+    background: #404040;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--netflix-red);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Navigation Header --- */
+.netflix-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 4%;
+    background-color: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(20px);
+    transition: background-color 0.3s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.netflix-logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--netflix-red);
+    letter-spacing: -1.5px;
+    cursor: pointer;
+    text-shadow: 0 0 10px rgba(229, 9, 20, 0.2);
+}
+
+.netflix-nav {
+    display: flex;
+    gap: 18px;
+}
+
+.nav-link {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #e5e5e5;
+}
+
+.nav-link.active {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.search-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s;
+}
+
+.search-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--netflix-red);
+}
+
+/* --- Main content viewport --- */
+.netflix-main {
+    flex-grow: 1;
+    padding: 0 4% 40px 4%;
+}
+
+.tab-content {
+    display: none;
+    animation: netflixFade 0.4s ease forwards;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes netflixFade {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Cinematic Hero Section --- */
+.hero-banner {
+    position: relative;
+    height: 520px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    margin: 20px 0 40px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.hero-content {
+    max-width: 650px;
+    z-index: 10;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(229, 9, 20, 0.15);
+    color: var(--netflix-red);
+    border: 1px solid rgba(229, 9, 20, 0.3);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.hero-desc {
+    font-size: 15px;
+    color: #e5e5e5;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-btn {
+    border: none;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.hero-btn.primary-btn {
+    background-color: var(--text-primary);
+    color: #000;
+}
+
+.hero-btn.primary-btn:hover {
+    background-color: rgba(255, 255, 255, 0.75);
+    transform: scale(1.02);
+}
+
+.hero-btn.secondary-btn {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: var(--text-primary);
+}
+
+.hero-btn.secondary-btn:hover {
+    background-color: rgba(109, 109, 110, 0.4);
+    transform: scale(1.02);
+}
+
+.hero-gradient-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(to top, var(--netflix-black), transparent);
+    z-index: 5;
+}
+
+/* --- Row Card Scrollers --- */
+.preview-row {
+    margin-bottom: 40px;
+}
+
+.row-header {
+    margin-bottom: 15px;
+    padding-left: 5px;
+}
+
+.row-header h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.row-subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    display: block;
+}
+
+.cards-scroller {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 10px 5px 20px 5px;
+}
+
+.cards-scroller::-webkit-scrollbar {
+    height: 6px;
+}
+
+/* --- Netflix Styled Cards --- */
+.netflix-card {
+    flex: 0 0 240px;
+    background-color: var(--netflix-dark);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.netflix-card:hover {
+    transform: scale(1.06);
+    z-index: 10;
+    border-color: var(--netflix-red);
+    box-shadow: 0 10px 25px rgba(229, 9, 20, 0.15);
+}
+
+.card-poster {
+    width: 100%;
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    background-color: #222;
+}
+
+.card-verif-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(20,20,20,0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-primary);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-verif-badge.success {
+    border-color: var(--success-green);
+    color: var(--success-green);
+}
+
+.card-details {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-primary);
+}
+
+.card-meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-metric-row {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-metric-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.card-metric-val {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.card-metric-val.success {
+    color: var(--success-green);
+}
+
+.card-metric-val.danger {
+    color: var(--error-red);
+}
+
+/* Skeletons */
+.skeleton-card {
+    flex: 0 0 240px;
+    height: 250px;
+    background: linear-gradient(90deg, #1f1f1f 25%, #2a2a2a 50%, #1f1f1f 75%);
+    background-size: 200% 100%;
+    animation: netflixSkeleton 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes netflixSkeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* --- Search & Verification Tab Content --- */
+.verify-hero {
+    margin: 30px 0 25px 0;
+    text-align: center;
+}
+
+.verify-hero h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.verify-hero p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* Netflix Search Inputs styling */
+.search-container {
+    max-width: 700px;
+    margin: 30px auto 35px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 16px 20px 16px 50px;
+    font-family: inherit;
+    font-size: 16px;
+    background-color: var(--netflix-dark);
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: var(--text-primary);
+    transition: all 0.3s;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--netflix-red);
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.25);
+    background-color: rgba(24, 24, 24, 0.95);
+}
+
+.search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    display: none;
+}
+
+.search-clear-btn:hover {
+    color: var(--text-primary);
+}
+
+.search-types {
+    display: flex;
+    background: rgba(255,255,255,0.03);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.type-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.type-tab:hover {
+    color: var(--text-primary);
+}
+
+.type-tab.active {
+    background-color: var(--netflix-red);
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(229, 9, 20, 0.4);
+}
+
+/* Results Section Layout */
+.search-results-section {
+    margin-top: 15px;
+}
+
+.results-header {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.search-placeholder {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 0;
+    color: var(--text-secondary);
+    text-align: center;
+    gap: 15px;
+}
+
+.placeholder-globe-icon {
+    font-size: 50px;
+    color: var(--text-muted);
+}
+
+.search-placeholder p {
+    font-size: 15px;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+/* Manual draft block */
+.manual-fallback {
+    margin-top: 40px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    padding-top: 30px;
+}
+
+.manual-fallback p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.manual-btn {
+    background: transparent;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-primary);
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.manual-btn:hover {
+    border-color: var(--netflix-red);
+    color: var(--netflix-red);
+    background: rgba(229,9,20,0.04);
+}
+
+/* --- Top 10 Redesigned Rows --- */
+.top10-container {
+    margin-bottom: 50px;
+}
+
+.top10-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top10-row {
+    display: flex;
+    overflow-x: auto;
+    gap: 50px; /* Big gap to accommodate the offset numbers */
+    padding: 10px 10px 20px 20px;
+}
+
+.top10-row::-webkit-scrollbar {
+    height: 6px;
+}
+
+/* Giant Number layout styling */
+.top10-card-wrapper {
+    position: relative;
+    flex: 0 0 240px;
+    height: 270px;
+    margin-left: 40px; /* Offset to leave room for numbers */
+}
+
+/* Stylized giant Netflix numbers */
+.top10-rank-number {
+    position: absolute;
+    left: -60px;
+    bottom: -15px;
+    font-size: 190px;
+    font-weight: 900;
+    color: var(--netflix-black);
+    -webkit-text-stroke: 4px #595959;
+    z-index: -1;
+    line-height: 0.8;
+    pointer-events: none;
+    font-family: Arial, Helvetica, sans-serif; /* Thick sans font */
+    letter-spacing: -10px;
+    user-select: none;
+}
+
+.top10-row .netflix-card {
+    height: 100%;
+    width: 100%;
+}
+
+/* Highlight top rank outlines */
+.top10-card-wrapper:nth-child(1) .top10-rank-number {
+    -webkit-text-stroke: 4px var(--netflix-red);
+}
+
+/* --- API Info Panel --- */
+.api-doc-panel {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.api-card {
+    background-color: var(--netflix-dark);
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.api-route {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.api-route .method {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.api-route .method.get {
+    background: rgba(70,211,105,0.15);
+    color: var(--success-green);
+}
+
+.api-route .method.post {
+    background: rgba(229,9,20,0.15);
+    color: var(--netflix-red);
+}
+
+.api-route .path {
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.api-card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* --- Netflix Modal Overlay (Prediction Detail Box) --- */
+.netflix-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.netflix-modal-overlay.hidden {
+    display: none !important;
+}
+
+.netflix-modal-box {
+    width: 100%;
+    max-width: 900px;
+    background-color: #181818;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: netflixModalIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes netflixModalIn {
+    from { transform: scale(0.9) translateY(30px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0,0,0,0.6);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.modal-close-btn:hover {
+    background: rgba(229, 9, 20, 0.8);
+}
+
+.modal-banner {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    background-color: #222;
+}
+
+.modal-banner-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #181818, transparent 80%);
+    z-index: 5;
+}
+
+.modal-header-info {
+    z-index: 10;
+    max-width: 90%;
+}
+
+.modal-verification-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(70,211,105,0.15);
+    color: var(--success-green);
+    border: 1px solid rgba(70,211,105,0.25);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.modal-header-info h2 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.modal-header-info p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Modal Internal Grid */
+.modal-content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    padding: 30px;
+}
+
+.modal-metadata {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.meta-item {
+    background: rgba(255,255,255,0.06);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.meta-item.text-success {
+    color: var(--success-green);
+}
+
+.slider-controls-panel {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.slider-panel-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.slider-panel-subtitle {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    margin-bottom: 18px;
+}
+
+.sliders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.slider-val-num {
+    color: var(--netflix-red);
+    font-weight: 700;
+}
+
+/* Sliders */
+.form-slider-group input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    outline: none;
+}
+
+.form-slider-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--netflix-red);
+    cursor: pointer;
+    box-shadow: 0 0 5px var(--netflix-red);
+}
+
+/* Right modal column: prediction Outcome */
+.modal-right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.prediction-outcome-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.outcome-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+/* Dial/Circular Chart styling */
+.probability-dial-container {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 15px;
+}
+
+.prob-circular-progress {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(var(--netflix-red) 306deg, #333 0deg); /* Updated via JS */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prob-circular-progress::before {
+    content: "";
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background-color: #181818;
+}
+
+.prob-text {
+    position: relative;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.outcome-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+}
+
+.outcome-status-badge.success {
+    background: rgba(70,211,105,0.12);
+    color: var(--success-green);
+    border-color: rgba(70,211,105,0.25);
+}
+
+.outcome-status-badge.danger {
+    background: rgba(229,9,20,0.12);
+    color: var(--error-red);
+    border-color: rgba(229,9,20,0.25);
+}
+
+.secondary-metric-card {
+    width: 100%;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.sec-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.sec-value-container {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.sec-unit {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.modal-chart-box {
+    height: 200px;
+    width: 100%;
+    position: relative;
+}
+
+/* Loader */
+.modal-loader-active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(24, 24, 24, 0.95);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--netflix-red);
+    gap: 15px;
+}
+
+/* --- Footer --- */
+.netflix-footer {
+    padding: 60px 4% 30px 4%;
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-muted);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.footer-links span {
+    cursor: pointer;
+}
+
+.footer-links span:hover {
+    color: var(--text-secondary);
+}
+
+.footer-copyright {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* --- Hero Quick Song Search Check --- */
+.hero-quick-check {
+    margin: 25px 0 30px 0;
+    max-width: 500px;
+}
+
+.hero-quick-check label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hero-search-bar {
+    display: flex;
+    position: relative;
+    width: 100%;
+    border: 1px solid #333;
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.65);
+    transition: border-color 0.3s;
+}
+
+.hero-search-bar:focus-within {
+    border-color: var(--netflix-red);
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.25);
+}
+
+.hero-search-bar input {
+    flex-grow: 1;
+    padding: 12px 15px 12px 45px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.hero-search-bar button {
+    background-color: var(--netflix-red);
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    outline: none;
+}
+
+.hero-search-bar button:hover {
+    background-color: var(--netflix-red-hover);
+}
+
+.music-search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--netflix-red);
+    font-size: 16px;
+}
+
+.hero-search-error {
+    font-size: 11px;
+    color: var(--netflix-red);
+    margin-top: 6px;
+}
+
+/* --- Nav icons spacing --- */
+.nav-link i {
+    margin-right: 6px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- AI Success Factors Diagnostics --- */
+.modal-diagnostics-box {
+    margin-top: 20px;
+    background-color: #1f1f1f;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.diagnostics-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+}
+
+.diagnostics-subtitle {
+    font-size: 11px;
+    color: #a3a3a3;
+    margin: 0 0 12px 0;
+}
+
+.diagnostics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.diagnostics-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.4;
+}
+
+.diagnostics-item i {
+    font-size: 12px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.diagnostics-item.pass i {
+    color: var(--success-green);
+}
+
+.diagnostics-item.fail i {
+    color: var(--netflix-red);
+}
+
+.diagnostics-item-name {
+    font-weight: 600;
+    color: #e5e5e5;
+    min-width: 140px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.diagnostics-item-detail {
+    color: #a3a3a3;
+}
+
+.diagnostics-verdict {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.45;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid #666;
+}
+
+.diagnostics-verdict.verdict-high {
+    border-left-color: var(--success-green);
+    color: #d4f2db;
+    background-color: rgba(70, 211, 105, 0.05);
+}
+
+.diagnostics-verdict.verdict-moderate {
+    border-left-color: var(--warning-orange);
+    color: #ffe8cc;
+    background-color: rgba(255, 164, 0, 0.05);
+}
+
+.diagnostics-verdict.verdict-low {
+    border-left-color: var(--netflix-red);
+    color: #ffd6d6;
+    background-color: rgba(229, 9, 20, 0.05);
+}
