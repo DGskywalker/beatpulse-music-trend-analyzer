@@ -1,5 +1,7 @@
 # 🎵 BeatPulse: AI-Powered Music Success Predictor & Trend Analyzer
 
+**Live Web App**: [https://beatpulse-music-trend-analyzer.vercel.app](https://beatpulse-music-trend-analyzer.vercel.app)
+
 BeatPulse is a premium, end-to-end machine learning system inspired by Netflix's sleek dark UI. It analyzes Spotify audio features, playlist representation, real-time social media signals (TikTok & X/Twitter), and internet metadata via the iTunes Search API to predict whether a song will become a breakout success in 2026.
 
 ---
